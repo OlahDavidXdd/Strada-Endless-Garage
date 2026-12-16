@@ -1,7 +1,8 @@
 import {LENGTH,clamp,mix} from './route.js'
 import {binary} from './asset.js'
+import {playerCarCount} from './bmw.js'
 
-// One personal best across all three cars. A 13 minute drive takes roughly
+// One personal best across all cars. A 13 minute drive takes roughly
 // 150 KiB before base64 encoding. Long runs compact in place, keeping a hard
 // cap even when someone leaves their car parked with the timer running.
 const MAGIC=0x31524153,HEADER=16,SIZE=16,CAP=32768,STEP=1/12
@@ -88,7 +89,7 @@ export class GhostLine{
     const n=this.n=v.getUint32(4,true)
     this.id=v.getUint8(14)
     if(v.getUint32(0,true)!==MAGIC||v.getUint16(12,true)!==LENGTH||n<2||n>CAP||
-       n*SIZE+HEADER!==v.byteLength||this.id>2||hash(v)!==v.getUint32(8,true))throw Error('Incompatible drive')
+       n*SIZE+HEADER!==v.byteLength||this.id>=playerCarCount||hash(v)!==v.getUint32(8,true))throw Error('Incompatible drive')
     // Keep an index of the first frame to set each new distance record.
     // Even an accelerating car at the starting line gets a sub-frame split.
     this.gates=new Uint16Array(n)

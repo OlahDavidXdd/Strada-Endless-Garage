@@ -1,0 +1,7 @@
+{
+  "name": "strada-endless-garage",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unofficial offline desktop edition of Strada.",
+  "main": "main.cjs"
+}

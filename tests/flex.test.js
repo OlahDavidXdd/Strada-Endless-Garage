@@ -1,8 +1,9 @@
+import {stockCarCount} from '../src/bmw.js'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {Matrix3,Vector3 as V,Vector4} from 'three'
-import {Motor,lineup,vehicleData} from '../src/motor.js'
+import {Motor,vehicleData} from '../src/motor.js'
 import {setup} from '../src/chassis.js'
 import {PanelDamage} from '../src/damage.js'
 import {resetRide,sampleRide} from '../src/ride.js'
@@ -16,7 +17,7 @@ async function load(){
   globalThis.fetch=async path=>new Response(await readFile(new URL('../public/'+path,import.meta.url)))
   try{
     const models=[]
-    for(let i=0;i<lineup.length;i++)models.push([await vehicleData(i),await vehicleData(i,true)])
+    for(let i=0;i<stockCarCount;i++)models.push([await vehicleData(i),await vehicleData(i,true)])
     return models
   }finally{globalThis.fetch=saved}
 }

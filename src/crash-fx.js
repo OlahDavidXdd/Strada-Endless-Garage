@@ -140,8 +140,8 @@ export class CrashFX {
     this.reset()
   }
   prepareBodies(models){this.jobs.prepareBodies(models)}
-  reset(s=null){
-    this.player?.repair()
+  reset(s=null,keepBody=false){
+    if(!keepBody)this.player?.repair()
     // A player's repair in a road race cannot repair a rival's chassis.
     // A course change, new race or garage swap still drops all actors.
     const all=!s?.competing||!s.race||s.race!==this.race
@@ -171,6 +171,7 @@ export class CrashFX {
     this.lastStrike=-Infinity
     this.lastHit=null
     this.distance=null
+    this.endlessLap=0
   }
   dispose(){
     this.reset()
@@ -285,7 +286,11 @@ export class CrashFX {
     const t=s.time??0
     const elapsed=t-(this.time??t)
     const jumped=this.distance!==null&&abs(s.d-this.distance)>max(13,elapsed*132+4)
-    if(this.time!==null&&(elapsed<-1e-5||jumped||this.player?.car!==car))this.reset()
+    if(this.time!==null&&(elapsed<-1e-5||jumped||this.player?.car!==car)){
+      const lapCut=jumped&&elapsed>=0&&this.player?.car===car&&s.endless&&s.endlessLaps>this.endlessLap
+      this.reset(null,lapCut)
+    }
+    this.endlessLap=s.endlessLaps??0
     if(this.player?.car!==car){
       this.player?.dispose()
       this.player=new PanelDamage(car,this.wear,this.heat,this.jobs)

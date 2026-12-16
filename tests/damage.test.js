@@ -1,3 +1,4 @@
+import {stockCarCount} from '../src/bmw.js'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
@@ -9,7 +10,7 @@ import {MotionField} from '../src/crash-bodies.js'
 import {skinFor} from '../src/crash-skin.js'
 import {release} from '../src/debris.js'
 import {limits} from '../src/crash-shaders.js'
-import {Motor,lineup,vehicleData} from '../src/motor.js'
+import {Motor,vehicleData} from '../src/motor.js'
 import {LightRig,common} from '../src/light.js'
 import {Drive} from '../src/drive.js'
 import {vehicleContact} from '../src/contact.js'
@@ -22,7 +23,7 @@ async function bodies(){
   globalThis.fetch=async path=>new Response(await readFile(new URL('../public/'+path,import.meta.url)))
   try{
     const list=[]
-    for(let id=0;id<lineup.length;id++)list.push([await vehicleData(id),await vehicleData(id,true)])
+    for(let id=0;id<stockCarCount;id++)list.push([await vehicleData(id),await vehicleData(id,true)])
     return list
   }finally{globalThis.fetch=original}
 }

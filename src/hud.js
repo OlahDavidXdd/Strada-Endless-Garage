@@ -118,7 +118,7 @@ export class HUD{
     if(this.current!==section||this.mode!==s.mode){
       this.current=section;this.mode=s.mode
       text($('place'),sections[section].name)
-      text($('next'),sections[section+1]?.name||finishName)
+      text($('next'),s.endless?'Lap '+(s.endlessLaps+1)+' · Driven':sections[section+1]?.name||finishName)
       $('timer').hidden=!(s.racing||racing)
       $('standing').hidden=!racing
       text($('discipline'),racing?'Road race':'Time trial')
@@ -135,7 +135,7 @@ export class HUD{
       if(this.mapFrame.hidden!==onDash)this.mapFrame.hidden=onDash
       if(!this.compact&&!onDash)this.drawMap(s,dest)
       this.nextMap=now+48
-      text($('remain'),lengthLabel(dest-s.d,this.imperial))
+      text($('remain'),lengthLabel(s.endless?s.endlessDistance:dest-s.d,this.imperial))
       $('progress').style.transform='scaleX('+clamp((s.d-section*STAGE)/STAGE,.01,1)+')'
       if(!$('fps').hidden)text($('fps'),fps>0?Math.round(fps)+' FPS':'— FPS')
     }

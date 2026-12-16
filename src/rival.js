@@ -46,7 +46,8 @@ export class Rival{
       this.car.removeFromParent()
       this.depth.dispose();this.overlay.dispose()
     }
-    const car=this.car=new Motor(this.models[id],{},'',0)
+    const car=this.car=new Motor(typeof this.models==='function'?this.models(id):this.models[id],{},'',0)
+    this.carId=id
     car.name='Trial • rival'
     const params={vertexShader:vertex,fragmentShader:fragment,uniforms:this.uniforms,side:T.DoubleSide}
     const depth=this.depth=new T.ShaderMaterial({...params,colorWrite:false})
@@ -70,7 +71,7 @@ export class Rival{
     const gap=t?(rear?s.d-t.d:t.d-s.d):-500
     const visible=t&&s.racing&&!s.finished&&!t.cut&&!t.ended&&!orbit&&gap>3.1&&gap<192
     if(!visible){if(this.car)this.car.visible=false;return}
-    if(this.car?.data.id!==t.id)this.create(t.id)
+    if(this.carId!==t.id)this.create(t.id)
     const car=this.car
     car.visible=true
     this.uniforms.power.value=smooth(3.1,7.6,gap)*(1-smooth(112,192,gap))

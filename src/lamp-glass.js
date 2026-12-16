@@ -150,7 +150,7 @@ export async function loadLampGlass(u){
   const eye=new T.Vector3(),inverse=new T.Matrix4()
   function update(car,s,visible=true){
     const geometry=glass[car.data.id]
-    root.visible=!!(visible&&geometry&&!car.data.lite&&car.visible&&car.shell.visible&&
+    root.visible=!!(visible&&geometry&&!car.data.custom&&!car.data.lite&&car.visible&&car.shell.visible&&
       !s.wrecked&&!car.panelDamage?.damaged&&!(s.damage>0||s.bodyWear>0))
     if(!root.visible)return
     mesh.geometry=geometry

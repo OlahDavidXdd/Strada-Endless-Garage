@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Strada — Endless Garage",
+  "short_name": "Strada",
+  "description": "An unofficial edition of Strada with an expanded garage and an endless drive.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101316",
+  "theme_color": "#131818",
+  "icons": [
+    {"src": "./icons/strada-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/strada-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

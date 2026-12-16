@@ -72,7 +72,8 @@ export class Drive {
     this.rails=new RailHistory()
     Object.assign(this,{mode,d,l:1.38,time:0,idle:0,penalty:0,runTime:0,peak:0,
       started:false,finished:false,sector:stageAt(d),entry:d,passes:0,
-      sectorTimes:[],sectorPeaks:[],legPeak:0,lastGate:0,autopilot:false,valid:d===0,prevHeading:heading(d)})
+      sectorTimes:[],sectorPeaks:[],legPeak:0,lastGate:0,autopilot:false,
+      endlessLaps:0,endlessDistance:0,valid:d===0&&mode!=='endless',prevHeading:heading(d)})
     if(this.weather!=null)climate(this,this.weather,d)
     resetChassis(this)
     resetTraffic(this,d)
@@ -83,6 +84,7 @@ export class Drive {
   get maxRPM(){return setup[this.carId].redline}
   get kmh(){return abs(this.vel)*3.6}
   get timing(){return this.runTime+this.penalty}
+  get endless(){return this.mode==='endless'}
   get racing(){return this.mode==='trial'}
   get competing(){return this.mode==='race'}
   recover(){
@@ -237,6 +239,21 @@ export class Drive {
     for(let i=0;i<count;i++){
       const before=this.d
       stepChassis(this,control,h)
+      if(this.endless){
+        this.endlessDistance+=abs(this.d-before)
+        if(this.d>=LENGTH&&!this.wrecked){
+          // Reuse the authored landscape instead of accumulating chunks
+          // and distant coordinates. The car, controls and clock carry on.
+          this.d-=LENGTH
+          this.endlessLaps++
+          this.hitHistory.clear()
+          this.rails=new RailHistory()
+          this.contact=null
+          this.incident=null
+          resetTraffic(this,this.d)
+          this.event('endlessLap',this.endlessLaps)
+        }
+      }
       this.updateTraffic(h)
       for(const other of this.nearby){
         if(abs(other.d-this.d)>5.49)break
@@ -255,6 +272,10 @@ export class Drive {
     this.peak=max(this.peak,this.kmh)
     this.legPeak=max(this.legPeak,this.kmh)
     this.prevHeading=heading(this.d)
+    if(this.endless){
+      this.sector=stageAt(this.d)
+      return
+    }
     if(!this.wrecked&&this.d>=min(LENGTH,(this.sector+1)*STAGE)){
       const split=this.timing-this.lastGate
       this.sectorTimes.push(split)

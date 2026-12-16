@@ -4,6 +4,7 @@ import {attachFlex} from './flex.js'
 import {setupArm,moveArm} from './wishbone.js'
 import {designFor,gridDesign,liveryShader} from './livery.js'
 import {localVehicles} from './fleet.js'
+import {bmwLineup} from './bmw.js'
 import {LENGTH} from './route.js'
 import {binary} from './asset.js'
 import {prepareCalipers,attachCalipers} from './calipers.js'
@@ -15,6 +16,7 @@ export const lineup = [
   {name:'Corsa 6S', year:'2025', type:'Twin-turbo flat six', power:518, weight:1510, speed:305, grip:1.08, edge:.994, tint:0},
   {name:'Falco R', year:'2026', type:'Naturally aspirated V10', power:702, weight:1430, speed:335, grip:1.16, edge:1.04, tint:1},
   {name:'Strale 82', year:'1982', type:'Turbocharged V6', power:362, weight:1150, speed:278, grip:.98, edge:.955, tint:3},
+  ...bmwLineup
 ]
 export const colours=[
   ['Titanium','#626a76'],['Vermilion','#ab1e0a'],['Giallo','#f2a218'],['Alpine','#0e5148'],
@@ -419,8 +421,8 @@ export class Motor extends T.Group{
       this.add(obj)
     }
     this.updateCalipers=attachCalipers(this)
-    this.updateAero=attachAero(this,sharedLayout)
-    this.updateFlex=attachFlex(this)
+    this.updateAero=data.custom?null:attachAero(this,sharedLayout)
+    this.updateFlex=data.custom?null:attachFlex(this)
   }
   setPaint(tint){this.params.paintRGB.value.copy(paint(tint));this.partnerTint=undefined}
   setDesign(order){

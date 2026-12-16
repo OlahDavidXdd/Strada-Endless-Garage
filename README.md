@@ -1,3 +1,24 @@
+# Strada — Endless Garage
+
+An unofficial, browser-based edition of [Leonxlnx/Strada](https://github.com/Leonxlnx/Strada).
+The original game, code and included art are credited to Leonxlnx and Strada contributors under the MIT license. This fork is not affiliated with BMW; its added cars are fan-made interpretations, not exact replicas or measured simulations.
+
+- **Garage:** Open the pause menu and choose **Change car**. The original cars are still available.
+- **Endless drive:** Choose **Endless drive** from the pause menu. The authored 24 km route loops from Punta Stella back to Lago di Sera. It keeps counting distance and laps, but does not generate new terrain. Original races and time trials are still finite.
+## Offline apps
+
+The apps package the same WebGL 2 game and all solo-play assets in an installed desktop or mobile app. They do not need an internet connection to play. Private online multiplayer is not included.
+
+| Platform | What to use |
+| --- | --- |
+| Linux x86-64 | Install the `.deb` on Debian/Ubuntu or extract the portable archive. See [Linux setup](native/linux/README.md). |
+| Android | Sideload the APK. Requires Android 8 or later, a current Android System WebView, and WebGL 2. See [Android setup](native/android/README.md). |
+| iOS/iPadOS | Open the supplied project in Xcode on a Mac. An iPhone/iPad build requires Apple signing; an installable IPA is not included. See [iOS setup](native/ios/README.md). |
+
+On desktop, W/A/S/D drive and Esc opens the menu. On phones, use the on-screen wheel and pedals. If your device is slow, use Low graphics. You can also build a standalone web version from the source with the original development commands below.
+
+---
+
 # STRADA · Passo Sera
 
 **[Play Strada in your browser](https://strada-passo-sera.lexn8.chatgpt.site/)** · [Quick start](#development) · [Film notes](FILMS.md) · [MIT license](LICENSE)

@@ -98,7 +98,7 @@ export function mechanicalDamage(s,id,point,dv){
     const hit=clamp(corner*severity*1.154*proximity,0,1)
     tyres[i]+=(1-tyres[i])*hit
   }
-  const zone=.284+.716*smooth(-.86,id===1 ? .71:1.15,z)
+  const zone=.284+.716*smooth(-.86,id===1 ? .71:1.15,lineup[id].make==='BMW'?-z:z)
   const damage=smooth(2.85,17.2,dv)*zone*(1-.231*corner)
   s.engineDamage=1-(1-(s.engineDamage||0))*(1-damage)
 }

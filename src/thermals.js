@@ -1,3 +1,4 @@
+import {bmwAt} from './bmw.js'
 import {altitude,clamp,mix,smooth,tunnelShade} from './route.js'
 
 const {abs,exp,max}=Math
@@ -81,7 +82,7 @@ function advanceDisc(w,dt,pack,capacity,watts,air,flow,spray,rain,water,glowRate
 // Prefer the actual torque split from the four contact patches. A brake
 // bench without a tyre solve can supply axle utilisation instead.
 export function stepBrakes(s,dt,front,rear,speedF,speedR,turn,steerCos,useF,useR,frontLeft,rearLeft){
-  const ride=s.ride,pack=brakeSets[s.carId]
+  const ride=s.ride,pack=brakeSets[s.carId]??brakeSets[bmwAt(s.carId)?.body.donor??0]
   const [fl,fr,rl,rr]=ride.wheels
   const shareF=frontLeft??leftShare(fl,fr,useF),shareR=rearLeft??leftShare(rl,rr,useR)
   const forceF=front*s.car.weight*.9*(1-.073*s.abs)

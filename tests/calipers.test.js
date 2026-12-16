@@ -1,10 +1,11 @@
+import {stockCarCount} from '../src/bmw.js'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import * as T from 'three'
 import {prepareCalipers} from '../src/calipers.js'
 import {PanelDamage} from '../src/damage.js'
-import {Motor,lineup,vehicleData} from '../src/motor.js'
+import {Motor,vehicleData} from '../src/motor.js'
 
 // Exercise the actual Blender packer and decoder contract offline.
 async function readCars(){
@@ -12,7 +13,7 @@ async function readCars(){
   globalThis.fetch=async path=>new Response(await readFile(new URL('../public/'+path,import.meta.url)))
   try{
     const cars=[]
-    for(let id=0;id<lineup.length;id++){
+    for(let id=0;id<stockCarCount;id++){
       cars.push({hero:await vehicleData(id),traffic:await vehicleData(id,true)})
     }
     return cars

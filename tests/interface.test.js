@@ -414,19 +414,40 @@ test('The three garage orders persist independently, with both directions and pe
     uniqueIds()
   }
   const b=new Strada()
-  assert.deepEqual(b.prefs.designs,[[1,2,1],[2,2,1],[3,2,1]])
+  const additions=lineup.slice(3).map(()=>[0,0,0])
+  assert.deepEqual(b.prefs.designs,[[1,2,1],[2,2,1],[3,2,1],...additions])
   await m.act('car-1')
   await m.act('workshop')
   await m.act('factory')
   assert.deepEqual(a.game.car.order,[0,0,0])
   assert.equal(a.game.car.tint,lineup[1].tint)
-  assert.deepEqual(new Strada().prefs.designs,[[1,2,1],[0,0,0],[3,2,1]])
+  assert.deepEqual(new Strada().prefs.designs,[[1,2,1],[0,0,0],[3,2,1],...additions])
 })
 test('Paint, trim and wheel preferences reject malformed storage fields',()=>{
   saved.set('strada-passo-sera-1',JSON.stringify({paints:['map',null,7],designs:[[2,1,-1],{},['2',100,2]]}))
   const p=new Strada().prefs
-  assert.deepEqual(p.paints,[lineup[0].tint,lineup[1].tint,7])
-  assert.deepEqual(p.designs,[[2,1,0],[0,0,0],[0,0,2]])
+  assert.deepEqual(p.paints,[lineup[0].tint,lineup[1].tint,7,...lineup.slice(3).map(v=>v.tint)])
+  assert.deepEqual(p.designs,[[2,1,0],[0,0,0],[0,0,2],...lineup.slice(3).map(()=>[0,0,0])])
+})
+
+test('A BMW can be selected, repainted and restored with the saved garage preferences',async()=>{
+  const a=app(),m=a.menu
+  m.show('pause')
+  await m.act('garage')
+  for(let id=3;id<lineup.length;id++){
+    assert(document.querySelector('[data-action=car-'+id+']'))
+  }
+  const id=lineup.length-1
+  await m.act('car-'+id)
+  assert.equal(a.state.car.name,'BMW X5 M F95')
+  assert.match(m.root.textContent,/Fan-made model/)
+  await m.act('paint-7')
+  await m.act('workshop')
+  m.act('order-0',1)
+  const p=new Strada().prefs
+  assert.equal(p.car,id)
+  assert.equal(p.paints[id],7)
+  assert.equal(p.designs[id][0],1)
 })
 
 test('The photo camera keeps its aperture and subject while cycling views',()=>{
@@ -653,4 +674,30 @@ test('The puncture indicator locates all four corners, separates the warning fro
   h.update(s,426,60)
   assert.equal(button.hidden,true)
   assert.equal(button.hasAttribute('aria-label'),false)
+})
+
+test('Endless drive is accessible from the pause menu and loops without opening the finish screen',async()=>{
+  const a=app(),m=a.menu,s=a.state,h=a.hud
+  a.prefs.imperial=false
+  a.applyPrefs()
+  assert.equal(s.mode,'drive')
+  a.action('pause')
+  assert(document.querySelector('[data-action=endless]'))
+  await m.act('endless')
+  assert.equal(m.page,'endless')
+  assert.match(m.root.textContent,/24\.0 km route loops back/)
+  await m.act('endlessNow')
+  assert.equal(s.mode,'endless')
+  assert(!m.page)
+  s.d=LENGTH-.015;s.vel=18;s.endlessDistance=LENGTH-.015
+  s.tick({throttle:1,turn:0,hand:0,brake:0})
+  assert(!m.page)
+  assert.equal(s.finished,false)
+  h.update(s,10000,60)
+  assert.equal(by('place').textContent,'Lago di Sera')
+  assert.equal(by('next').textContent,'Lap 2 · Driven')
+  assert.equal(by('remain').textContent,'24.0 km')
+  a.action('pause');await m.act('leaveEndless');await m.act('leaveEndlessNow')
+  assert.equal(s.mode,'drive')
+  assert.equal(s.endlessDistance,0)
 })

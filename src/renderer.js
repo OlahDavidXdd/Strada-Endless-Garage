@@ -36,6 +36,8 @@ import {Rival} from './rival.js'
 import {loadForte} from './forte.js'
 import {loadPorto} from './porto.js'
 import {fleetKey,fetchFleet} from './fleet.js'
+import {bmwAt} from './bmw.js'
+import {bmwCoach} from './bmw-coach.js'
 import {loadCascata} from './cascata.js'
 import {loadObservatory} from './osservatorio.js'
 import {loadTiming} from './cronometro.js'
@@ -134,7 +136,7 @@ export class Renderer {
     maps.bosco={value:loam}
     maps.onda={value:windTable}
     this.trafficData=lite
-    this.rival=new Rival(this.scene,lite)
+    this.rival=new Rival(this.scene,id=>this.playerLite(id))
     this.trafficPool=new Map()
     this.localCars=[]
     this.standby=lite.map(()=>[])
@@ -210,9 +212,16 @@ export class Renderer {
     this.stream(0,true)
     notify()
   }
+  playerLite(id){
+    const custom=bmwAt(id)
+    if(!custom)return this.trafficData[id]
+    this.bmwLite??=new Map()
+    if(!this.bmwLite.has(id))this.bmwLite.set(id,bmwCoach(id,this.trafficData[custom.body.donor],true))
+    return this.bmwLite.get(id)
+  }
   model(id){
     if(this.data[id])return Promise.resolve(this.data[id])
-    if(!this.models.has(id))this.models.set(id,vehicleData(id).then(model=>this.data[id]=model)
+    if(!this.models.has(id))this.models.set(id,(bmwAt(id)?this.model(bmwAt(id).body.donor).then(donor=>bmwCoach(id,donor)):vehicleData(id)).then(model=>this.data[id]=model)
       .finally(()=>this.models.delete(id)))
     return this.models.get(id)
   }
@@ -249,7 +258,7 @@ export class Renderer {
       car.shell.add(z)
       car.cover=z
       // The puddle pass only needs a lighter silhouette.
-      const reflector=new Motor(this.trafficData[id],this.u,common,tint)
+      const reflector=new Motor(this.playerLite(id),this.u,common,tint)
       reflector.traverse(o=>o.layers.set(8))
       reflector.renderOrder=-38
       pair={car,reflector}

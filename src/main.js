@@ -355,6 +355,18 @@ export class Strada {
       g.force=true
       hud.toast(data?.penalty?'Car repaired   +'+data.penalty+' s':'Car repaired',1.55)
     }
+    if(type==='endlessLap'){
+      g.force=true
+      g.trails.reset()
+      g.leaves.reset()
+      hud.nextMap=0
+      if(!this.reducedMotion.matches&&this.prefs.motion){
+        this.endlessFade?.cancel()
+        this.endlessFade=canvas.animate?.([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'})
+      }
+      hud.toast('Back at Lago di Sera · Lap '+(data+1),3)
+      this.invalidate()
+    }
     if(type==='shiftLimit')hud.toast('Too fast for that gear',1.18)
     if(type==='pilot')this.audio.cue(data?'confirm':'back')
     if(type==='split')hud.toast(this.sectors.notice(s,this.trial,this.prefs.rival),3)
