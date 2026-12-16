@@ -21,7 +21,8 @@ try:
                 if path.is_file() and not any(part in ('xcuserdata', '.DS_Store') or part.endswith('.xcuserstate')
                                               for part in path.relative_to(ios).parts):
                     archive.write(path, 'Strada-iOS/' + path.relative_to(ios).as_posix())
-        archive.write(ios / 'README.md', 'Strada-iOS/README.md')
+        for file in ('README.md', 'Package.swift', 'xtool.yml', 'build-unsigned-ipa.sh', 'verify-unsigned-ipa.py'):
+            archive.write(ios / file, 'Strada-iOS/' + file)
     os.replace(temporary, output)
 finally:
     temporary.unlink(missing_ok=True)

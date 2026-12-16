@@ -1,0 +1,8 @@
+version: 1
+product: StradaIOS
+bundleID: org.strada.endlessgarage
+skipLSP: true
+infoPath: build/xtool-Info.plist
+iconPath: StradaIOS/Assets.xcassets/AppIcon.appiconset/Strada-1024.png
+resources:
+  - StradaIOS/Web

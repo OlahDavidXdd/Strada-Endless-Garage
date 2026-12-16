@@ -4,16 +4,32 @@ import WebKit
 
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
-    var window: UIWindow?
-
     func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Respect the device's mute switch and keep background music intact.
         try? AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default)
-        let window = UIWindow(frame: UIScreen.main.bounds)
+        return true
+    }
+
+    func application(
+        _ application: UIApplication,
+        configurationForConnecting session: UISceneSession,
+        options: UIScene.ConnectionOptions
+    ) -> UISceneConfiguration {
+        let config = UISceneConfiguration(name: nil, sessionRole: session.role)
+        config.delegateClass = GameSceneDelegate.self
+        return config
+    }
+}
+
+final class GameSceneDelegate: UIResponder, UIWindowSceneDelegate {
+    var window: UIWindow?
+
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
+        guard let scene = scene as? UIWindowScene else { return }
+        let window = UIWindow(windowScene: scene)
         window.rootViewController = GameViewController()
         window.makeKeyAndVisible()
         self.window = window
-        return true
     }
 }
 

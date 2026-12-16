@@ -19,6 +19,14 @@ A personal development build is not a distributable IPA. For TestFlight or an Ap
 
 Run `./native/ios/package-project.sh --use-existing-dist` after the final web build to generate `native/ios/build/Strada-iOS-Xcode-Project.zip`. It includes the source project and its complete Web resource folder, so on a Mac with Xcode the ZIP recipient does not need to rebuild the browser game or download assets. The ZIP does not contain a signed app.
 
+## Compile an unsigned IPA with xtool
+
+Use [official xtool 1.24.0](https://github.com/xtool-org/xtool/releases/tag/1.24.0). On Linux or WSL, install the [Swift 6.4 Linux toolchain](https://swift.org/install/linux/) and obtain Xcode 27.1 from [Apple Developer Downloads](https://developer.apple.com/download/all/?q=Xcode). Apple requires sign-in and license acceptance to download the SDK. Then install its SDK with `xtool sdk install --slim /path/to/Xcode.xip`, or set `XCODE_XIP` when running the build script. On macOS, select an installed Xcode 27.1 and use its built-in SDK; no separate SDK installation is needed.
+
+From the repo root, run `./native/ios/build-unsigned-ipa.sh` (or add `--use-existing-dist` after building the web assets). From the unpacked Xcode Project ZIP, use `./build-unsigned-ipa.sh --use-staged-web`. If xtool isn't in PATH, set `XTOOL` to an absolute executable path, such as the Linux AppImage or `xtool.app/Contents/MacOS/xtool` on macOS. The output is `build/Strada-iOS-Unsigned.ipa` inside the iOS project.
+
+No Apple sign-in, USB-connected device, or provisioning profile is needed to compile and package an **unsigned** IPA after an authorized SDK has been installed. The build script does not invoke `xtool setup`, `xtool auth`, or `--sign`. The output is not installable on a standard iPhone/iPad until it is signed with valid device provisioning or distributed through Apple's supported channels. Build on a public GitHub fork with **Actions → Build unsigned iOS IPA → Run workflow** once the workflow is on the default branch; it uses the SDK built into the GitHub-hosted Xcode runner and produces only a downloadable workflow artifact.
+
 ## Simulator
 
 On a Mac, run `./native/ios/build-simulator.sh` (or add `--use-existing-dist`). It creates `native/ios/build/Strada-iOS-Simulator.zip`, which is for the iOS Simulator only. Simulator graphics performance does not establish real-device performance. Once booted, install the unzipped app using `xcrun simctl install booted StradaIOS.app`, then launch it from the Simulator home screen.
