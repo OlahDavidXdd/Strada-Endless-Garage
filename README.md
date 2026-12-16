@@ -11,9 +11,10 @@ The apps package the same WebGL 2 game and all solo-play assets in an installed 
 
 | Platform | What to use |
 | --- | --- |
+| Windows x64 | Extract the portable ZIP and open Strada.exe. See [Windows setup](native/windows/README.md). |
 | Linux x86-64 | Install the `.deb` on Debian/Ubuntu or extract the portable archive. See [Linux setup](native/linux/README.md). |
 | Android | Sideload the APK. Requires Android 8 or later, a current Android System WebView, and WebGL 2. See [Android setup](native/android/README.md). |
-| iOS/iPadOS | Open the supplied project in Xcode on a Mac. An iPhone/iPad build requires Apple signing; an installable IPA is not included. See [iOS setup](native/ios/README.md). |
+| iOS/iPadOS | Open the supplied project in Xcode or build the unsigned IPA with xtool and an Apple iOS SDK. Installing the app requires Apple signing; a signed IPA is not included. See [iOS setup](native/ios/README.md). |
 
 On desktop, W/A/S/D drive and Esc opens the menu. On phones, use the on-screen wheel and pedals. If your device is slow, use Low graphics. You can also build a standalone web version from the source with the original development commands below.
 
